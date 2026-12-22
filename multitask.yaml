@@ -23,25 +23,32 @@ only_combinations:
     ruby: "2.7.8"
   - name: rails70_sprockets4
     gemfile: gemfiles/rails70_sprockets4.gemfile
-    ruby: "3.1.4"
+    ruby: "3.1.7"
   - name: rails70_sprockets4
     gemfile: gemfiles/rails70_sprockets4.gemfile
-    ruby: "3.2.2"
+    ruby: "3.2.11"
   - name: default
     gemfile: Gemfile
-    ruby: "3.0.6"
+    ruby: "3.0.7"
 run_layout: |
-  sh <<'SH' && echo '\033[0;32m*** Success <%= ruby %> | <%= gemfile %>\033[0m' || echo '\033[0;31m!!! Failed <%= ruby %> | <%= gemfile %>\033[0m'
+  sh <<'SH' && echo '\033[0;32m*** Success <%= ruby %> | <%= gemfile %>\033[0m' || { echo '\033[0;31m!!! Failed <%= ruby %> | <%= gemfile %>\033[0m'; multitask_status=1; }
     set -e
-    eval "$(rbenv init -)"
+    eval "$(rbenv init - --no-rehash)"
     rbenv shell <%= ruby %>
     export BUNDLE_GEMFILE=<%= gemfile %>
+    allow_legacy_c="--with-cflags='-Wno-incompatible-function-pointer-types -Wno-int-conversion'"
+    export BUNDLE_BUILD__NIO4R="$allow_legacy_c"
+    export BUNDLE_BUILD__PUMA="$allow_legacy_c"
+    export BUNDLE_BUILD__SQLITE3="$allow_legacy_c"
+    export BUNDLE_BUILD__WEBSOCKET___DRIVER="$allow_legacy_c"
     <%= yield %>
   SH
 run:
-  install: bundle install
+  install: |
+    gem install bundler --conservative --no-document --version "$(tail -n 1 "$BUNDLE_GEMFILE.lock" | tr -d ' ')"
+    bundle install
   update: "bundle update <%= ARGV.join(' ') %>"
-  test: bundle exec rails test
+  test: bin/in_temporary_copy bundle exec rails test
   config: bundle config
   bundle: "bundle <%= ARGV.join(' ') %>"
-  thorough: bin/thoroughly_test.rb
+  thorough: bin/in_temporary_copy bin/thoroughly_test.rb

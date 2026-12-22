@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+
+set -eu
+
+repository=$(cd "$(dirname "$0")/.." && pwd -P)
+temporary_copy=$(cd "$(mktemp -d)" && pwd -P)
+trap 'rm -rf "$temporary_copy"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+cd "$repository"
+git ls-files -z --cached --others --exclude-standard |
+	tar --null -T - -cf - |
+	tar -xf - -C "$temporary_copy"
+cd "$temporary_copy"
+
+export BUNDLE_GEMFILE="${BUNDLE_GEMFILE#"$repository"/}"
+
+case "$BUNDLE_GEMFILE" in
+	gemfiles/*)
+		development_ruby=$(rbenv prefix "$(cat .ruby-version)")
+		PATH="$development_ruby/bin:$PATH" BUNDLE_GEMFILE="$temporary_copy/Gemfile" bin/remove_sorbet
+		if grep -r "T::Sig" lib ; then
+			echo "Sorbet could not be removed" >&2
+			exit 1
+		fi
+		;;
+esac
+
+"$@"

@@ -41,27 +41,38 @@ SHARED_EACH_COMBINATION=$(cat <<-'RB'
 RB
 )
 
+run_script() {
+	sh -c "multitask_status=0
+$1
+exit \$multitask_status"
+}
+
 if [ "$1" = "run" ] ; then
 	shift
-ruby --disable=gems -- - "$@" <<-RB | sh
+SCRIPT=$(ruby --disable=gems -- - "$@" <<-RB
 	${SHARED_BOOT}
 	${SHARED_ERB_SETUP}
 	only_combinations.each do |combination|
 		${SHARED_EACH_COMBINATION}
 	end
 RB
+)
+run_script "$SCRIPT"
 
 elif [ "$1" = "runone" ] ; then
 	shift
-ruby --disable=gems -- - "$@" <<-RB | sh
+SCRIPT=$(ruby --disable=gems -- - "$@" <<-RB
 	${SHARED_BOOT}
 	only_name = ARGV.shift
 	${SHARED_ERB_SETUP}
-	only_combinations.each do |combination|
-		next unless combination["name"] == only_name
+	matching_combinations = only_combinations.select { |combination| combination["name"] == only_name }
+	abort("Unknown combination: #{only_name}") if matching_combinations.empty?
+	matching_combinations.each do |combination|
 		${SHARED_EACH_COMBINATION}
 	end
 RB
+)
+run_script "$SCRIPT"
 
 else
 	echo "Unknown subcommand: $1"

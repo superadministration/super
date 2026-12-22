@@ -13,7 +13,7 @@ SUPER_RAILS_ROOTS = {
 }
 
 SUPER_DEVELOPMENT_GEMFILE =
-  if ENV["BUNDLE_GEMFILE"]&.end_with?("/.gemfile")
+  if ENV["BUNDLE_GEMFILE"]&.end_with?(".gemfile")
     File.basename(ENV["BUNDLE_GEMFILE"], ".gemfile")
   else
     SUPER_DEFAULT_RAILS

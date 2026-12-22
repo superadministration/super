@@ -55,7 +55,7 @@ jobs:
             ruby: "3.1"
           - gemfile: gemfiles/rails70_sprockets4.gemfile
             ruby: "3.2"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/${{ matrix.gemfile }}
       SELENIUM_CHROME: "true"
@@ -81,7 +81,7 @@ jobs:
       run: ruby bin/thoroughly_test.rb
 
   test_default:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SELENIUM_CHROME: "true"
     steps:
@@ -96,7 +96,7 @@ jobs:
     - run: bin/rails test
 
   type_check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v1
     - uses: ruby/setup-ruby@v1
