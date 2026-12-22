@@ -4,11 +4,20 @@
 module Super
   class Schema
     class Guesser
+      CREDENTIAL_PATTERNS = [
+        /passw/i,
+        /secret/i,
+        /_digest\z/i,
+        /\Aencrypted_/i,
+        /(\A|_)token\z/i
+      ].freeze
+      private_constant :CREDENTIAL_PATTERNS
+
       def initialize(model:, fields:, type:)
         @model = model
         @fields = fields
         @type = type
-        @rejects = []
+        @rejects = [->(attribute_name) { sensitive?(attribute_name) }]
       end
 
       def limit
@@ -45,6 +54,16 @@ module Super
       end
 
       private
+
+      def sensitive?(attribute_name)
+        placeholder = "visible"
+        sensitive_attribute_filter.filter({attribute_name => placeholder})[attribute_name] != placeholder
+      end
+
+      def sensitive_attribute_filter
+        @sensitive_attribute_filter ||=
+          Compatability.parameter_filter(CREDENTIAL_PATTERNS + Rails.application.config.filter_parameters)
+      end
 
       def sorted_attribute_names
         @model

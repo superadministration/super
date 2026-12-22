@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the index or show pages. Previously, the values of hidden columns could be
   worked out by filtering. Override `#filterable_columns` or `#filter_schema` to
   filter by other columns
+* The default display, form, and filter schemas now skip columns that look like
+  credentials (such as `password_digest` and `reset_token`) and columns that
+  match `config.filter_parameters`. Define `#display_schema`, `#form_schema`, or
+  `#filter_schema` to include those columns
 
 ## [0.22.0] - 2023-05-07
 

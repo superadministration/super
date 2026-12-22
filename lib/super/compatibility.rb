@@ -25,6 +25,14 @@ module Super
       end
     end
 
+    def parameter_filter(filters)
+      if Rails::VERSION::MAJOR == 5
+        ActionDispatch::Http::ParameterFilter.new(filters)
+      else
+        ActiveSupport::ParameterFilter.new(filters)
+      end
+    end
+
     def polymorphic_path_container
       if Rails::VERSION::MAJOR == 5 && Rails::VERSION::MINOR == 0
         @polymorphic_path_container ||=
