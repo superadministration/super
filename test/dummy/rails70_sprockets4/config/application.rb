@@ -23,6 +23,7 @@ require "super"
 module Dummy
   class Application < Rails::Application
     config.load_defaults Rails::VERSION::STRING.to_f
+    config.action_controller.default_protect_from_forgery = false
 
     # For compatibility with applications that use this config
     config.action_controller.include_all_helpers = false

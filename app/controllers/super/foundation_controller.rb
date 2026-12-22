@@ -4,6 +4,8 @@
 module Super
   # These methods could be useful for any Super controller, resourceful or not.
   class FoundationController < ActionController::Base
+    protect_from_forgery with: :exception
+
     private
 
     # @return [Super::ActionInquirer]

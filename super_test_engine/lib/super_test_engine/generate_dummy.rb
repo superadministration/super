@@ -64,6 +64,9 @@ class SuperDummyGenerator < Rails::Generators::Base
       inside(generated_dummy_path) do
         remove_file(".ruby-version")
         insert_into_file "config/application.rb", %(require "sprockets/railtie"\n), after: /require\s+["']rails["'].*\n/
+        if Rails.gem_version >= Gem::Version.new("5.2")
+          insert_into_file "config/application.rb", "    config.action_controller.default_protect_from_forgery = false\n", after: /config\.load_defaults.*\n/
+        end
       end
 
       FileUtils.rm_rf(dummy_path)

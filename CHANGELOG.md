@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Fixed a cross-site scripting vulnerability in the "Export CSV" links. Query
   parameters such as `script_name`, `protocol`, and `host` could change where
   the links pointed
+* Enabled CSRF protection on every Super controller. Previously, applications
+  that didn't set `config.load_defaults` to 5.2 or later were unprotected
 
 ## [0.22.0] - 2023-05-07
 
