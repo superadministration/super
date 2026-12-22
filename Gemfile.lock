@@ -150,6 +150,10 @@ GEM
     nokogiri (1.15.4)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
+    nokogiri (1.15.4-arm64-darwin)
+      racc (~> 1.4)
+    nokogiri (1.15.4-x86_64-linux)
+      racc (~> 1.4)
     parallel (1.23.0)
     parser (3.2.2.3)
       ast (~> 2.4.1)
@@ -237,23 +241,15 @@ GEM
       simplecov_json_formatter (~> 0.1)
     simplecov-html (0.12.3)
     simplecov_json_formatter (0.1.4)
-    sorbet (0.5.11002)
-      sorbet-static (= 0.5.11002)
-    sorbet-runtime (0.5.11002)
-    sorbet-static (0.5.11002-universal-darwin-14)
-    sorbet-static (0.5.11002-universal-darwin-15)
-    sorbet-static (0.5.11002-universal-darwin-16)
-    sorbet-static (0.5.11002-universal-darwin-17)
-    sorbet-static (0.5.11002-universal-darwin-18)
-    sorbet-static (0.5.11002-universal-darwin-19)
-    sorbet-static (0.5.11002-universal-darwin-20)
-    sorbet-static (0.5.11002-universal-darwin-21)
-    sorbet-static (0.5.11002-universal-darwin-22)
-    sorbet-static (0.5.11002-universal-darwin-23)
-    sorbet-static (0.5.11002-x86_64-linux)
-    sorbet-static-and-runtime (0.5.11002)
-      sorbet (= 0.5.11002)
-      sorbet-runtime (= 0.5.11002)
+    sorbet (0.5.12443)
+      sorbet-static (= 0.5.12443)
+    sorbet-runtime (0.5.12443)
+    sorbet-static (0.5.12443-aarch64-linux)
+    sorbet-static (0.5.12443-universal-darwin)
+    sorbet-static (0.5.12443-x86_64-linux)
+    sorbet-static-and-runtime (0.5.12443)
+      sorbet (= 0.5.12443)
+      sorbet-runtime (= 0.5.12443)
     spoom (1.2.1)
       sorbet (>= 0.5.10187)
       sorbet-runtime (>= 0.5.9204)
@@ -312,7 +308,9 @@ GEM
     zeitwerk (2.6.11)
 
 PLATFORMS
+  arm64-darwin-27
   ruby
+  x86_64-linux
 
 DEPENDENCIES
   appraisal

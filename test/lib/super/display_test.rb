@@ -7,7 +7,7 @@ class Super::DisplayTest < ActionView::TestCase
     index_action = Super::ActionInquirer.index!
     view.define_singleton_method(:current_action) { index_action }
     view.define_singleton_method(:model) { Member }
-    view.define_singleton_method(:resolved_member_actions) { |*| [] }
+    view.define_singleton_method(:resolved_member_actions) { |*_| [] }
 
     display = Super::Display.new do |f, type|
       f[:just_a_test] = type.computed(:record) { |record| record.name.upcase }
@@ -30,7 +30,7 @@ class Super::DisplayTest < ActionView::TestCase
     show_action = Super::ActionInquirer.show!
     view.define_singleton_method(:current_action) { show_action }
     view.define_singleton_method(:model) { Member }
-    view.define_singleton_method(:resolved_member_actions) { |*| [] }
+    view.define_singleton_method(:resolved_member_actions) { |*_| [] }
     view.define_singleton_method(:display_schema) do
       Super::Display.new do |fields, type|
         Super::Display::Guesser.new(model: Member, action: show_action, fields: fields, type: type).call
@@ -51,7 +51,7 @@ class Super::DisplayTest < ActionView::TestCase
     show_action = Super::ActionInquirer.show!
     view.define_singleton_method(:current_action) { show_action }
     view.define_singleton_method(:model) { Member }
-    view.define_singleton_method(:resolved_member_actions) { |*| [] }
+    view.define_singleton_method(:resolved_member_actions) { |*_| [] }
     view.define_singleton_method(:display_schema) do
       Super::Display.new do |f, type|
         f[:name] = type.real(:attribute) { |column| Super::Badge.new(column.upcase, style: :blue) }
@@ -73,7 +73,7 @@ class Super::DisplayTest < ActionView::TestCase
     index_action = Super::ActionInquirer.index!
     view.define_singleton_method(:current_action) { index_action }
     view.define_singleton_method(:model) { Member }
-    view.define_singleton_method(:resolved_member_actions) { |*| [] }
+    view.define_singleton_method(:resolved_member_actions) { |*_| [] }
 
     display = Super::Display.new do |f, type|
       f[:testing_badges] = type.computed(:record) do |record|
@@ -98,7 +98,7 @@ class Super::DisplayTest < ActionView::TestCase
     index_action = Super::ActionInquirer.index!
     view.define_singleton_method(:current_action) { index_action }
     view.define_singleton_method(:model) { Member }
-    view.define_singleton_method(:resolved_member_actions) { |*| [] }
+    view.define_singleton_method(:resolved_member_actions) { |*_| [] }
 
     display = Super::Display.new do |f, type|
       f[:name] = type.string.attribute_name("Designation")
@@ -116,7 +116,7 @@ class Super::DisplayTest < ActionView::TestCase
     show_action = Super::ActionInquirer.show!
     view.define_singleton_method(:current_action) { show_action }
     view.define_singleton_method(:model) { Member }
-    view.define_singleton_method(:resolved_member_actions) { |*| [] }
+    view.define_singleton_method(:resolved_member_actions) { |*_| [] }
 
     display = Super::Display.new do |f, type|
       f[:name] = type.string.attribute_name("Designation")
