@@ -34,7 +34,13 @@ class Super::SubstructureController
     def display_schema; end
 
     sig { returns(T.untyped) }
+    def displayed_columns; end
+
+    sig { returns(T.untyped) }
     def filter_schema; end
+
+    sig { returns(T.untyped) }
+    def filterable_columns; end
 
     sig { returns(T.untyped) }
     def filters_enabled?; end

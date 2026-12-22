@@ -153,8 +153,23 @@ module Super
     # @return [Super::Filter]
     helper_method def filter_schema
       Super::Filter.new do |fields, type|
-        Super::Filter::Guesser.new(model: model, fields: fields, type: type).call
+        Super::Filter::Guesser.new(model: model, fields: fields, type: type, columns: filterable_columns).call
       end
+    end
+
+    helper_method def filterable_columns
+      visible_columns =
+        %w[index show].flat_map do |action|
+          with_current_action(action) { displayed_columns.map(&:to_s) }
+        end
+
+      visible_foreign_keys =
+        model
+          .reflect_on_all_associations(:belongs_to)
+          .select { |association| visible_columns.include?(association.name.to_s) }
+          .map { |association| association.foreign_key.to_s }
+
+      visible_columns | visible_foreign_keys
     end
 
     # @return [Boolean]
@@ -163,6 +178,10 @@ module Super
     end
 
     helper_method def sortable_columns
+      displayed_columns
+    end
+
+    helper_method def displayed_columns
       attribute_names =
         display_schema.each_attribute.map do |key, val|
           val = val.build if val.respond_to?(:build)

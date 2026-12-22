@@ -4,16 +4,18 @@
 module Super
   class Filter
     class Guesser
-      def initialize(model:, fields:, type:)
+      def initialize(model:, fields:, type:, columns: model.attribute_names)
         @model = model
         @fields = fields
         @type = type
+        @columns = columns
       end
 
       def call
         Schema::Guesser
           .new(model: @model, fields: @fields, type: @type)
           .assign_type { |attribute_name| attribute_type_for(attribute_name) }
+          .reject { |attribute_name| !@columns.include?(attribute_name) }
           .call
       end
 

@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the links pointed
 * Enabled CSRF protection on every Super controller. Previously, applications
   that didn't set `config.load_defaults` to 5.2 or later were unprotected
+* The default `#filter_schema` now only includes columns that are displayed on
+  the index or show pages. Previously, the values of hidden columns could be
+  worked out by filtering. Override `#filterable_columns` or `#filter_schema` to
+  filter by other columns
 
 ## [0.22.0] - 2023-05-07
 
