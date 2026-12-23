@@ -16,6 +16,7 @@ class FlatpickrTest < CapybaraTest
       set_date!(page, tomorrow)
       assert_difference("Sink.count", 1) do
         click_on("Create Sink")
+        assert_current_path(%r{\A/admin/sinks/\d+\z})
       end
       sink = Sink.last
       expected = Date.new(tomorrow.year, tomorrow.month, tomorrow.day)
@@ -26,6 +27,7 @@ class FlatpickrTest < CapybaraTest
       assert_equal(expected.iso8601, find_field("Date column").value)
       assert_difference("Sink.count", 0) do
         click_on("Update Sink")
+        assert_current_path(admin_sink_path(sink))
       end
       sink.reload
       assert_equal(expected, sink.date_column)
@@ -47,6 +49,7 @@ class FlatpickrTest < CapybaraTest
       am_pm.click if am_pm.text == "PM"
       assert_difference("Sink.count", 1) do
         click_on("Create Sink")
+        assert_current_path(%r{\A/admin/sinks/\d+\z})
       end
       sink = Sink.last
       expected = tomorrow.dup.in_time_zone("UTC")
@@ -57,6 +60,7 @@ class FlatpickrTest < CapybaraTest
       assert_equal(expected.iso8601(3), find_field("Datetime column").value)
       assert_difference("Sink.count", 0) do
         click_on("Update Sink")
+        assert_current_path(admin_sink_path(sink))
       end
       sink.reload
       assert_equal(expected, sink.datetime_column)
@@ -75,6 +79,7 @@ class FlatpickrTest < CapybaraTest
       set_time!(page, tomorrow)
       assert_difference("Sink.count", 1) do
         click_on("Create Sink")
+        assert_current_path(%r{\A/admin/sinks/\d+\z})
       end
       sink = Sink.last
       expected = tomorrow.dup.in_time_zone("UTC").change(year: 2000, month: 1, day: 1, hour: 0, min: 0, sec: 0)
@@ -85,6 +90,7 @@ class FlatpickrTest < CapybaraTest
       assert_equal("00:00:00", find_field("Time column").value)
       assert_difference("Sink.count", 0) do
         click_on("Update Sink")
+        assert_current_path(admin_sink_path(sink))
       end
       sink.reload
       assert_equal(expected, sink.time_column)

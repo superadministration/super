@@ -49,7 +49,7 @@ class FilterFrontendIntegrationTest < CapybaraTest
       set_date!(members(:picard).created_at.in_time_zone("America/New_York") + 1.day)
       set_time!(members(:picard).created_at.in_time_zone("America/New_York") + 1.day)
       click_button "Apply"
-      assert_equal(1, page.find_all("tbody tr").size)
+      assert_selector("tbody tr", count: 1)
       assert(page.has_content?("Jean-Luc Picard"))
       assert_equal((members(:picard).created_at + 1.day).iso8601(3), page.find("#f_created_at_between_q1").value)
     end

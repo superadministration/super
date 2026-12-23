@@ -21,6 +21,7 @@ require "capybara/minitest"
 require "mocha/minitest"
 require "rails_anonymous_controller_testing"
 require_relative "support/ad_hoc_view_helpers"
+require_relative "support/capybara_chrome_reset_backport"
 require_relative "support/custom_database_schema"
 require_relative "support/input_flatpickr"
 
@@ -48,8 +49,11 @@ class CapybaraTest < ActionDispatch::IntegrationTest
   end
 
   teardown do
-    Capybara.reset_sessions!
-    Capybara.use_default_driver
+    begin
+      Capybara.reset_sessions!
+    ensure
+      Capybara.use_default_driver
+    end
   end
 
   def self.selenium!
